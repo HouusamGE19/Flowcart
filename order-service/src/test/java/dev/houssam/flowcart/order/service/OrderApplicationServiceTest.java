@@ -27,7 +27,7 @@ class OrderApplicationServiceTest {
         CatalogClient catalog = mock(CatalogClient.class);
         OutboxService outbox = mock(OutboxService.class);
         when(catalog.requireProduct("KEYBOARD-MECH-01"))
-                .thenReturn(new CatalogProduct(UUID.randomUUID(), "KEYBOARD-MECH-01", "Mechanical Keyboard", 12_900, true));
+                .thenReturn(new CatalogProduct(UUID.randomUUID(), "KEYBOARD-MECH-01", "Mechanical Keyboard", 12_900, true, null, null, null, null, null));
         when(orders.save(any(OrderEntity.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         var service = new OrderApplicationService(orders, catalog, outbox);

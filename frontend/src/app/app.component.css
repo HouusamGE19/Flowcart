@@ -143,10 +143,12 @@
 .inspiration p{color:#bfbfbf;}
 
 /* Model-specific composition. The original uploaded files are not cropped or recompressed. */
-.hero-page[data-sku="AJ1-OW-CHICAGO-AA3834-101"] .hero-product-photo{width:min(54vw,880px);top:5%;transform:translateX(-50%) rotate(-7deg);}
+.hero-page[data-sku="AJ1-OW-CHICAGO-AA3834-101"] .hero-product-photo{width:min(54vw,880px);top:5%;transform:translateX(-50%) rotate(-7deg);grid-template-rows:minmax(0,1fr);}
+.hero-page[data-sku="AJ1-OW-CHICAGO-AA3834-101"] .hero-product-photo img{min-height:0;transform:scale(1.25);}
 .hero-page[data-sku="AJ4-FIRERED-DC7770-160"] .hero-product-photo{width:min(50vw,815px);top:12%;height:59%;transform:translateX(-50%) rotate(-5deg);}
 .hero-page[data-sku="AZG-FIRSTGAME-941911-100"] .hero-product-photo{width:min(55vw,900px);top:12%;height:61%;transform:translateX(-50%) rotate(-5deg);}
-.hero-page[data-sku="AJ11-BRED-378037-061"] .hero-product-photo{width:min(49vw,790px);top:14%;height:58%;transform:translateX(-50%) rotate(-5deg);}
+.hero-page[data-sku="AJ11-BRED-378037-061"] .hero-product-photo{width:min(49vw,790px);top:14%;height:58%;transform:translateX(-50%) rotate(-5deg);grid-template-rows:minmax(0,1fr);}
+.hero-page[data-sku="AJ11-BRED-378037-061"] .hero-product-photo img{min-height:0;transform:scale(1.25);}
 .hero-page[data-sku="PKDM-BW-898033-001"] .hero-product-photo{width:min(55vw,890px);top:15%;height:58%;transform:translateX(-50%) rotate(-4deg);}
 .hero-page[data-sku="PKDM-BW-898033-001"] .hero-title-left h1{font-size:clamp(70px,8.2vw,130px);}
 .hero-page[data-sku="PKDM-BW-898033-001"] .hero-title-right h2{font-size:clamp(70px,8.2vw,130px);}
@@ -560,6 +562,15 @@
   z-index:2;
   perspective:1200px;
 }
+/* Keep square product images inside their product scenes. */
+.drop-card[data-sku="AJ11-BRED-378037-061"] .drop-product,
+.drop-card[data-sku="AJ1-OW-CHICAGO-AA3834-101"] .drop-product{grid-template-rows:minmax(0,1fr);}
+.drop-card[data-sku="AJ11-BRED-378037-061"] .drop-product img,
+.drop-card[data-sku="AJ1-OW-CHICAGO-AA3834-101"] .drop-product img{min-height:0;}
+@media (min-width:1101px){
+  .drop-card[data-sku="AJ11-BRED-378037-061"] .drop-product,
+  .drop-card[data-sku="AJ1-OW-CHICAGO-AA3834-101"] .drop-product{height:520px;}
+}
 .drop-product:after{
   content:"";
   position:absolute;
@@ -585,6 +596,25 @@
 .drop-card:nth-child(even) .drop-product img{transform:translate3d(var(--parallax-x),var(--parallax-y),0) rotate(4deg) scale(.96)}
 .drop-card:hover .drop-product img{transform:translate3d(var(--parallax-x),calc(var(--parallax-y) - 8px),0) rotate(-7deg) scale(1.045);filter:drop-shadow(0 44px 34px rgba(0,0,0,.8))}
 .drop-card:nth-child(even):hover .drop-product img{transform:translate3d(var(--parallax-x),calc(var(--parallax-y) - 8px),0) rotate(7deg) scale(1.045)}
+.drop-card[data-sku="AJ11-BRED-378037-061"] .drop-product img,
+.drop-card[data-sku="AJ1-OW-CHICAGO-AA3834-101"] .drop-product img{transform:translate3d(var(--parallax-x),var(--parallax-y),0) rotate(-4deg) scale(1.3);}
+.drop-card[data-sku="AJ11-BRED-378037-061"]:hover .drop-product img,
+.drop-card[data-sku="AJ1-OW-CHICAGO-AA3834-101"]:hover .drop-product img{transform:translate3d(var(--parallax-x),calc(var(--parallax-y) - 8px),0) rotate(-7deg) scale(1.35);}
+@media (max-width:820px){
+  .drop-card[data-sku="AJ11-BRED-378037-061"] .drop-product img,
+  .drop-card[data-sku="AJ11-BRED-378037-061"]:hover .drop-product img,
+  .drop-card[data-sku="AJ1-OW-CHICAGO-AA3834-101"] .drop-product img,
+  .drop-card[data-sku="AJ1-OW-CHICAGO-AA3834-101"]:hover .drop-product img{transform:rotate(-3deg) scale(1.18);}
+}
+/* A little extra prominence for the Off-White image in Shop. */
+@media (min-width:821px){
+  .drop-card[data-sku="AJ1-OW-CHICAGO-AA3834-101"] .drop-product img{transform:translate3d(var(--parallax-x),var(--parallax-y),0) rotate(-4deg) scale(1.4);}
+  .drop-card[data-sku="AJ1-OW-CHICAGO-AA3834-101"]:hover .drop-product img{transform:translate3d(var(--parallax-x),calc(var(--parallax-y) - 8px),0) rotate(-7deg) scale(1.45);}
+}
+@media (max-width:820px){
+  .drop-card[data-sku="AJ1-OW-CHICAGO-AA3834-101"] .drop-product img,
+  .drop-card[data-sku="AJ1-OW-CHICAGO-AA3834-101"]:hover .drop-product img{transform:rotate(-3deg) scale(1.23);}
+}
 .drop-card:hover .drop-product:after{transform:scaleX(1.1);opacity:.78}
 .drop-track{position:absolute;left:0;right:0;bottom:0;height:2px;background:#101010;overflow:hidden}
 .drop-track span{display:block;width:100%;height:100%;background:var(--drop-accent);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.16,.8,.18,1)}
@@ -669,6 +699,9 @@
   display:block;
   white-space:nowrap;
 }
+/* Checkout titles must wrap within the narrow form column. */
+.checkout-form{min-width:0;}
+.checkout-form .drop-title span{white-space:normal;overflow-wrap:anywhere;}
 .drop-card:hover .drop-title{
   transform:none!important;
   letter-spacing:-.06em!important;

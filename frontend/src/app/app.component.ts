@@ -62,6 +62,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   email = 'engineer@example.com';
   readonly selectedSku = signal('');
+  private readonly pinnedHomeSku = signal('AJ1-OW-CHICAGO-AA3834-101');
   quantity = 1;
   simulatePaymentFailure = false;
 
@@ -70,12 +71,9 @@ export class AppComponent implements OnInit, OnDestroy {
     const products = this.products();
     if (products.length <= 3) return products;
 
-    const featured = products.slice(0, 3);
-    const selected = products.find(product => product.sku === this.selectedSku());
-    if (!selected || featured.some(product => product.sku === selected.sku)) return featured;
-
-    // Keep a product selected from SHOP visible when the user returns HOME.
-    return [featured[0], featured[1], selected];
+    const featured = products.slice(0, 2);
+    const pinned = products.find(product => product.sku === this.pinnedHomeSku() && !featured.some(item => item.sku === product.sku));
+    return [...featured, pinned ?? products[2]];
   });
   readonly selectedMeta = computed(() => this.metaForSku(this.selectedSku()));
   readonly selectedInventory = computed(() => this.inventory().find(item => item.sku === this.selectedSku()) ?? null);
@@ -107,12 +105,21 @@ export class AppComponent implements OnInit, OnDestroy {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  private pinHomeProduct(sku: string): void {
+    const products = this.products();
+    if (products.some(product => product.sku === sku) && !products.slice(0, 2).some(product => product.sku === sku)) {
+      this.pinnedHomeSku.set(sku);
+    }
+  }
+
   selectProduct(sku: string): void {
+    this.pinHomeProduct(sku);
     this.selectedSku.set(sku);
     this.setView('home');
   }
 
   orderProduct(sku: string): void {
+    this.pinHomeProduct(sku);
     this.selectedSku.set(sku);
     this.simulatePaymentFailure = false;
     this.error.set('');
@@ -164,7 +171,10 @@ export class AppComponent implements OnInit, OnDestroy {
   inspectOrder(order: Order): void {
     this.order.set(order);
     const sku = order.items[0]?.sku;
-    if (sku && this.products().some(product => product.sku === sku)) this.selectedSku.set(sku);
+    if (sku && this.products().some(product => product.sku === sku)) {
+      this.pinHomeProduct(sku);
+      this.selectedSku.set(sku);
+    }
     this.events.set([]);
     this.consoleVisible.set(true);
     this.connect(order.id);
@@ -196,6 +206,10 @@ export class AppComponent implements OnInit, OnDestroy {
     return total > 0 ? (stock.availableQuantity / total) * 100 : 0;
   }
 
+
+  onProductImageLoad(event: Event): void {
+    (event.target as HTMLImageElement).style.visibility = '';
+  }
 
   onProductImageError(event: Event, sku: string): void {
     const image = event.target as HTMLImageElement;

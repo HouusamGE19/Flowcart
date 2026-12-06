@@ -29,7 +29,7 @@
       <div class="hero-title-right"><span>{{ selectedMeta().edition }}</span><h2>{{ selectedMeta().heroRight }}</h2></div>
 
       <div class="hero-product-photo">
-        <img [src]="productImage(product)" [alt]="product.name + ' ' + product.colorway" referrerpolicy="no-referrer" (error)="onProductImageError($event, product.sku)">
+        <img [src]="productImage(product)" [alt]="product.name + ' ' + product.colorway" referrerpolicy="no-referrer" (load)="onProductImageLoad($event)" (error)="onProductImageError($event, product.sku)">
       </div>
 
       <div class="product-price-block">
@@ -41,7 +41,7 @@
         <strong>SELECT MODEL :</strong>
         <div class="color-options">
           <button *ngFor="let item of homeProducts()" type="button" [class.active]="item.sku===selectedSku()" (click)="selectedSku.set(item.sku)">
-            <img [src]="productImage(item)" [alt]="item.colorway || item.name" referrerpolicy="no-referrer" (error)="onProductImageError($event, item.sku)">
+            <img [src]="productImage(item)" [alt]="item.colorway || item.name" referrerpolicy="no-referrer" (load)="onProductImageLoad($event)" (error)="onProductImageError($event, item.sku)">
           </button>
           <button class="view-more-models" type="button" (click)="setView('shop')">VIEW MORE <span>↗</span></button>
         </div>
@@ -99,7 +99,7 @@
           </div>
 
           <div class="drop-product">
-            <img [src]="productImage(product)" [alt]="product.name" referrerpolicy="no-referrer" (error)="onProductImageError($event, product.sku)">
+            <img [src]="productImage(product)" [alt]="product.name" referrerpolicy="no-referrer" (load)="onProductImageLoad($event)" (error)="onProductImageError($event, product.sku)">
           </div>
 
           <div class="drop-track" aria-hidden="true"><span></span></div>
@@ -121,7 +121,7 @@
       <div class="inventory-grid">
         <article class="stock-item" *ngFor="let stock of inventory()" [class.hidden-stock]="!productForSku(stock.sku)">
           <ng-container *ngIf="productForSku(stock.sku) as product">
-            <img [src]="productImage(product)" [alt]="product.name" referrerpolicy="no-referrer" (error)="onProductImageError($event, product.sku)">
+            <img [src]="productImage(product)" [alt]="product.name" referrerpolicy="no-referrer" (load)="onProductImageLoad($event)" (error)="onProductImageError($event, product.sku)">
             <div class="stock-copy"><small>{{ stock.sku }}</small><h2 class="drop-title"><span *ngFor="let line of shopTitleLines(product)">{{ line }}</span></h2><p>{{ product.colorway }}</p></div>
             <aside class="stock-stats">
               <div class="stock-stat"><span>AVAILABLE</span><b>{{ stock.availableQuantity }}</b></div>
@@ -136,7 +136,7 @@
   <div class="checkout-backdrop" *ngIf="checkoutOpen()" (click)="closeCheckout()">
     <section class="checkout-modal" (click)="$event.stopPropagation()" *ngIf="selectedProduct() as product">
       <button class="sheet-close" type="button" (click)="closeCheckout()">×</button>
-      <div class="checkout-product"><img [src]="productImage(product)" [alt]="product.name" referrerpolicy="no-referrer" (error)="onProductImageError($event, product.sku)"><span>{{ product.colorway }}</span></div>
+      <div class="checkout-product"><img [src]="productImage(product)" [alt]="product.name" referrerpolicy="no-referrer" (load)="onProductImageLoad($event)" (error)="onProductImageError($event, product.sku)"><span>{{ product.colorway }}</span></div>
       <div class="checkout-form">
         <small>CHECKOUT / {{ product.styleCode }}</small><h2 class="drop-title"><span *ngFor="let line of shopTitleLines(product)">{{ line }}</span></h2><strong>{{ money(product.priceCents * quantity) }}</strong>
         <label>EMAIL<input type="email" [(ngModel)]="email"></label>
